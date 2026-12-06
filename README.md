@@ -46,7 +46,7 @@ cd mistery-portal
 python3 -m http.server 8000
 ```
 
-Depois abra <http://localhost:8000> no navegador. Também dá para abrir o `index.html` direto no navegador. É preciso estar online: o particles.js e as fontes vêm de CDNs externas.
+Depois abra <http://localhost:8000> no navegador. Também dá para abrir o `index.html` direto no navegador. O jogo funciona mesmo sem internet: o particles.js e as fontes vêm de CDNs externas, mas se elas não carregarem o jogo continua normal, só sem o fundo de partículas e com a fonte padrão.
 
 ## Estrutura de arquivos
 
@@ -61,7 +61,17 @@ mistery-portal/
 
 ## Limitações e observações
 
-- O `index.html` tem a estrutura do documento duplicada (veio de um *partial* do CodePen: há dois `<html>`, `<head>` e `<body>`) e carrega o `script.js` **duas vezes**. O jogo funciona, mas o código merece uma limpeza.
 - O recorde é salvo só no navegador (não há placar online nem login).
 - O jogo não tem testes automatizados nem sistema de build.
 - Os textos da interface estão em português.
+
+## Correções (dez/2026)
+
+- `index.html` reescrito: antes o documento era duplicado (dois `<html>`, `<head>` e `<body>`, resto de *partial* do CodePen) e o `script.js` carregava duas vezes; agora é um documento único, em `pt-BR` e com `viewport` para o celular.
+- **O jogo travava depois de perder:** o botão "JOGAR NOVAMENTE" ficava dentro do container das portas e era apagado quando as portas eram criadas, então não havia como recomeçar sem recarregar a página. O botão agora fica fora do container.
+- **Era impossível perder nas primeiras rodadas:** o alien era sorteado de 1 a 5 mesmo quando só havia 3 portas — podia cair numa porta que nem existia. Agora o sorteio respeita a quantidade de portas da rodada.
+- **Dica e pulo durante a revelação:** usar dica ou pulo nos 2 segundos da revelação podia avançar duas rodadas de uma vez ou reativar uma porta já resolvida. Agora os power-ups travam quando a rodada é resolvida e os timers de rodadas antigas são ignorados.
+- **Sem internet o jogo não abria:** se o CDN do particles.js falhasse, o erro travava a inicialização e o botão de jogar nunca funcionava. Agora o fundo de partículas é opcional.
+- **Celular:** sem `viewport` a página abria com zoom errado; título, caixa de mensagem e botões estouravam a largura; as 5 portas não cabiam na tela; e as animações infinitas de fundo travavam o jogo. Agora as portas cabem (5 por linha até em telas de 360 px), nada passa da largura da tela e as animações pesadas são desligadas no celular.
+- Portas viraram botões de verdade (`<button>`): dá para jogar pelo teclado e o leitor de tela anuncia cada portal.
+- O aviso de power-up ganho (+1 DICA / +1 PULO) não tinha estilo nenhum no CSS e aparecia sem formatação no fim da página; agora é um selo fixo no rodapé da tela, com animação de saída.
