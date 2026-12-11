@@ -5,7 +5,7 @@ Jogo de sorte em que o jogador atravessa **portais** rodada após rodada — um 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+© 2026 Matheus Brasil. Todos os direitos reservados.
 
 ## Demo
 
@@ -75,3 +75,7 @@ mistery-portal/
 - **Celular:** sem `viewport` a página abria com zoom errado; título, caixa de mensagem e botões estouravam a largura; as 5 portas não cabiam na tela; e as animações infinitas de fundo travavam o jogo. Agora as portas cabem (5 por linha até em telas de 360 px), nada passa da largura da tela e as animações pesadas são desligadas no celular.
 - Portas viraram botões de verdade (`<button>`): dá para jogar pelo teclado e o leitor de tela anuncia cada portal.
 - O aviso de power-up ganho (+1 DICA / +1 PULO) não tinha estilo nenhum no CSS e aparecia sem formatação no fim da página; agora é um selo fixo no rodapé da tela, com animação de saída.
+
+## Licença
+
+© 2026 Matheus Brasil. Todos os direitos reservados. Este código é disponibilizado apenas para visualização no portfólio; não é permitido copiar, usar, modificar ou redistribuir sem autorização prévia.
